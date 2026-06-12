@@ -246,7 +246,7 @@ export const projects: Project[] = [
     media: [
       {
         kind: "video",
-        src: "/images/projects/segment-display-project/demo%20video%20DS1.mp4",
+        src: "/images/projects/segment-display-project/demo%20video.mp4",
         alt: "Demonstration video of the seven-segment display cycling through the birthday digit sequence.",
         caption:
           "Working demo — the seven-segment display steps through the sequence 1-8-1-1-2-6-0-7.",
