@@ -1,0 +1,98 @@
+---
+description: Frontend quality bar (responsive, semantic, scalable)
+alwaysApply: true
+---
+
+# Responsiveness
+
+- Mobile-first by default
+- Verify layouts at **375 px**, **768 px**, and **1280 px** at minimum
+- Never produce horizontal scrollbars at any common viewport
+- Tap targets: at least **44 × 44 px** on touch
+- Text must remain legible without zooming on a 375 px screen
+
+## Touch and interaction quality
+
+- Every interactive element (link, button, card) must have a clear
+  hover **and** focus state
+- Never rely on hover alone to communicate state — keyboard users need it too
+- Use `cursor-pointer` only where it's actually a pointer (links, buttons)
+- Make whole cards keyboard-navigable when they act as a single link
+- Interactive cards should feel responsive and polished, not static
+
+## Semantic HTML
+
+- One `<h1>` per page (the hero or page title)
+- Each section uses `<section>` with an associated `<h2>`
+- Lists of items (projects, skills, achievements) use `<ul>` / `<li>`
+- Navigation uses `<nav>` — extract into `components/Navbar.tsx` when
+  shared across routes
+- Buttons that perform actions use `<button>`; navigation uses `<a>`
+- Use `aria-label` on icon-only or otherwise unclear controls
+- Use `aria-disabled="true"` for non-functional placeholder buttons
+  (do **not** make them real `disabled` links — links can't be disabled)
+
+## Realistic content
+
+- Keep all copy realistic for an undergraduate electrical engineering
+  student at RIT Dubai
+- Do not invent companies, internships, awards, or metrics
+- Do not write "10x", "rockstar", or marketing-speak language
+- Skill levels: state what was used, not claimed mastery
+- When something doesn't exist yet (resume, email, project link), say so
+  with a clear "coming soon" placeholder — never use a dead `#` link
+  without indicating it's a placeholder
+
+## Data and content architecture
+
+- Repeated content (projects, skills, achievements) lives in typed data
+  modules — e.g. `lib/projects.ts` — not hardcoded in multiple pages
+- Project data should include fields needed for both list cards and detail
+  pages (`slug`, `title`, `description`, `category`, etc.)
+- Components consume data via props; pages import from `lib/`
+
+Example target shape:
+
+```ts
+// lib/projects.ts
+export type Project = {
+  slug: string;
+  title: string;
+  category: string;
+  description: string;
+  // extend as detail pages grow
+};
+
+export const projects: Project[] = [ /* ... */ ];
+```
+
+## Component extraction
+
+Extract into `components/` when:
+
+- The same UI appears on more than one page (Navbar, SectionHeader)
+- A section's JSX exceeds ~40 lines or hurts readability
+- A card pattern is reused (ProjectCard, InteractiveCard)
+
+Do not wait until the file is unmanageable — extract early and keep
+each file focused.
+
+## Routing
+
+- Homepage stays at `app/page.tsx`
+- When projects need their own space, add:
+  - `app/projects/page.tsx` — full projects index
+  - `app/projects/[slug]/page.tsx` — individual project detail
+- Drive all project routes from `lib/projects.ts`
+
+## Images
+
+- Use `next/image` for all raster images with `width`, `height`, and `alt`
+- Prefer **WebP** or **AVIF**
+- Project screenshots and diagrams are encouraged when real assets exist
+
+## Don't ship dead code
+
+- Remove unused imports, unused state, and unused components on the
+  same commit
+- Don't leave TODOs without a short note explaining what's left

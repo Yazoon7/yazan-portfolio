@@ -1,0 +1,100 @@
+---
+description: Stack, architecture, code style, and file-management rules
+alwaysApply: true
+---
+
+# Stack
+
+- **Next.js** (App Router, version 16)
+- **React** 19
+- **TypeScript**
+- **Tailwind CSS** v4
+
+Do not add other frameworks, runtimes, or rendering layers.
+
+## Dependencies
+
+- Avoid unnecessary libraries — every dependency must earn its place
+- Do **not** install packages speculatively or "just in case"
+- Libraries **are allowed** when they clearly improve the project
+  (animation, scroll polish, UI primitives, etc.) — propose them with a
+  brief justification and wait for approval before adding
+- Do not modify `package.json` without explicit approval
+
+Previously restricted libraries (Motion, Lenis, GSAP, shadcn/ui, icon packs)
+may be introduced later if they solve a real problem — ask first, never
+add silently.
+
+## Code style
+
+- **Professional-quality implementation** — clean, typed, maintainable
+- Avoid unnecessary complexity, but do **not** avoid advanced techniques
+  (Server/Client Components, dynamic routes, shared data modules,
+  composable UI) when they improve the site
+- Prefer readable, well-structured code over clever one-liners
+- Use TypeScript properly — typed props, shared types for data models
+- Use semantic HTML (`section`, `header`, `nav`, `main`, `footer`, `ul`,
+  `li`, `a`, `button`)
+- Default to **Server Components**; add `'use client'` only where
+  interaction, animation, or browser APIs require it
+
+## Target architecture
+
+As the site grows, organize toward this structure:
+
+```
+app/
+  page.tsx                    # Homepage
+  projects/
+    page.tsx                  # Projects index
+    [slug]/
+      page.tsx                # Individual project detail
+
+components/
+  Navbar.tsx
+  SectionHeader.tsx
+  ProjectCard.tsx
+  InteractiveCard.tsx
+
+lib/
+  projects.ts                 # Shared project data + types
+```
+
+- Do **not** create all of these files upfront — introduce them as the
+  current task requires
+- When `app/page.tsx` or any single file becomes crowded, **proactively
+  suggest and implement** extraction into the structure above
+- Shared content (projects, skills, achievements) belongs in `lib/` or
+  dedicated data modules, not duplicated across pages
+- Reusable UI belongs in `components/`, not inlined repeatedly
+
+## File management
+
+- Prefer editing existing files when the change is local
+- Create new files when the architecture calls for them (new route, shared
+  component, data module)
+- Do not modify `app/globals.css` unless the change requires it
+- Do not add `next.config.*` options speculatively
+
+## When the homepage grows
+
+- Do **not** let `app/page.tsx` become a monolith
+- Extract sections into `components/` and data into `lib/` as soon as
+  duplication or file length makes maintenance harder
+- When projects need detail pages, add `app/projects/[slug]/page.tsx` and
+  drive it from `lib/projects.ts`
+
+## Explaining changes
+
+After any non-trivial edit, briefly state:
+
+1. Which files were created or changed
+2. What each changed file does in one sentence
+3. The exact command to run (if any)
+4. What the result should look like in the browser
+5. One suggested next step (do not implement it without approval)
+
+## Terminal safety
+
+- Do **not** run terminal commands without asking first
+- Always explain what a command does before suggesting or running it

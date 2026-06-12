@@ -1,0 +1,236 @@
+---
+description: UI/UX design system for the portfolio (visual identity, tokens, components)
+alwaysApply: true
+---
+
+# Visual identity
+
+A clean, premium, **Apple-inspired engineering portfolio**. Think:
+
+- Apple product pages (restraint, hierarchy, generous whitespace)
+- Modern aerospace / electronics product sites (precision, fine lines)
+- Calm editorial layout (engineering as a design language, not as decoration)
+
+The site reads as a **mixed light / dark engineering portfolio**:
+
+- Homepage and `/projects` are predominantly **light** (white / off-white)
+- One **intentional dark teal section** per homepage is allowed for contrast
+- Project detail pages may stay **slightly darker / more technical** to
+  preserve a case-study feel — but always in the new teal-based palette
+
+The site must look like an **engineer's** site, not a generic AI template,
+and not a flashy cinematic intro.
+
+## Forbidden looks
+
+- Cyberpunk / neon UI
+- Dark hacker dashboard
+- Startup SaaS template
+- Cinematic sci-fi movie site
+- Gaming website aesthetic
+- Heavy purple → pink gradients
+- Childish or corny illustrations and 3D blobs
+- Emoji used as decoration
+- Crowded layouts with no breathing room
+- Fake testimonials, fake company logos, fake metrics
+- Glassmorphism overload (heavy frosted panels everywhere)
+- The deprecated navy + sky-cyan look from previous versions
+
+## Mandatory color tokens
+
+Use these consistently across the whole site. Do **not** invent new
+accent colors without explicit approval.
+
+Primary:
+
+- **White**: `#FFFFFF`
+- **Dark Teal** (identity): `#023C40`
+- **Sunflower Gold** (accent): `#E6AF2E`
+- **Emerald** (status only): `#58BC82`
+
+Neutrals:
+
+- **Near-black text**: `#0B1115`  (or `text-slate-900` ≈ `#0F172A`)
+- **Secondary text**: `#4B5563`   (≈ `text-slate-600`)
+- **Muted text**: `#6B7280`       (≈ `text-slate-500`)
+- **Light background**: `#F7F9F8`
+- **Soft background**: `#F3F7F6`
+- **Soft borders**: `rgba(2,60,64,0.10)`, `border-black/[0.06]`,
+  `border-black/[0.08]`
+
+### Where each color belongs
+
+- `#FFFFFF` — primary page background, card surfaces on light sections
+- `#F7F9F8` / `#F3F7F6` — alternating section backgrounds, subtle surfaces
+- `#023C40` — primary buttons, headline emphasis, links on light bg,
+  the one intentional dark contrast section, project detail page surface
+- `#E6AF2E` — eyebrow labels, micro accents, hover underlines —
+  always restrained, never as a fill background
+- `#58BC82` — small status dots, "Completed", "Prototype", "Live" pills
+- Light text on dark teal surfaces: `#FFFFFF`, `rgba(255,255,255,0.78)`
+
+### Colors that are banned
+
+- Random blues (`sky-400`, `cyan-400`, etc.) as the dominant accent
+- Purples, pinks, rainbow gradients
+- Neon cyan glows
+- Pure black backgrounds (`#000000`) — always use `#023C40` for dark surfaces
+
+## Typography hierarchy
+
+- Hero name / page title: `text-5xl md:text-6xl lg:text-7xl font-semibold tracking-tight`
+- Section heading (`h2`): `text-3xl md:text-4xl font-semibold tracking-tight`
+- Subsection / card title (`h3`): `text-lg md:text-xl font-medium`
+- Body: `text-base leading-relaxed` on `text-slate-700` (light) or
+  `text-white/80` (dark teal sections)
+- Eyebrow / label: `text-xs uppercase tracking-[0.2em] text-[#023C40]`
+  or `text-[#E6AF2E]` for restrained accent
+
+Use **at most two font families** (Geist Sans + Geist Mono). Mono is for
+data labels and small captions only.
+
+## Spacing rhythm
+
+Use a consistent vertical rhythm. Pick from this scale and reuse it:
+
+- Section vertical padding: `py-20 md:py-28`
+- Section max width: `max-w-6xl mx-auto px-6`
+- Gap between section heading and content: `mt-10 md:mt-14`
+- Grid gap: `gap-6 md:gap-8`
+- Card inner padding: `p-6 md:p-7`
+
+Do **not** invent ad-hoc paddings on a section-by-section basis.
+
+## Depth and atmosphere
+
+The page should feel dimensional, **but in a clean Apple way** — not flat,
+not noisy:
+
+- Very subtle radial **teal** glows (very low opacity, light sections only)
+- Faint engineering grid or PCB-inspired patterns (CSS / SVG only)
+- Layered hero visuals with **subtle parallax** via Motion
+- Soft shadows and hairline borders on interactive cards
+  (e.g. `shadow-[0_1px_2px_rgba(2,60,64,0.04),0_8px_24px_-12px_rgba(2,60,64,0.12)]`)
+
+Effects must stay restrained — atmosphere, not distraction. No glow halos
+on every element, no heavy frosted glass everywhere.
+
+## Components (style contract)
+
+### Cards (light variant — default)
+
+- Rounded: `rounded-2xl`
+- Border: `border border-black/[0.06]` to `border-black/[0.10]`
+- Surface: `bg-white`
+- Padding: `p-6 md:p-7`
+- Shadow: subtle layered shadow on teal channel
+- Hover: border darkens slightly toward teal, soft lift, subtle teal glow
+- Interactive cards (`InteractiveCard`) keep the existing tilt + spotlight
+  but spotlight color uses teal (`rgba(2,60,64,0.06)`–`0.10`)
+
+### Cards (dark variant — project detail surfaces)
+
+- Surface: `bg-[#023C40]` or a slightly elevated teal
+- Border: `border-white/10`
+- Text: white / `text-white/80`
+- Accent: gold or emerald only where useful
+
+### Buttons
+
+Primary (filled teal):
+
+- `inline-flex items-center justify-center rounded-full px-5 h-11
+   bg-[#023C40] text-white font-medium`
+- Hover: `hover:bg-[#012b2e]`
+- Focus: `focus-visible:outline-none focus-visible:ring-2
+   focus-visible:ring-[#023C40] focus-visible:ring-offset-2
+   focus-visible:ring-offset-white`
+
+Secondary / outline (light bg):
+
+- `inline-flex items-center justify-center rounded-full px-5 h-11
+   border border-black/15 text-[#023C40]`
+- Hover: `hover:border-[#023C40] hover:bg-[#023C40]/[0.03]`
+- Same focus ring as primary
+
+Accent (gold — use rarely):
+
+- `inline-flex items-center justify-center rounded-full px-5 h-11
+   bg-[#E6AF2E] text-[#0B1115] font-medium`
+- Reserved for one special CTA at most per page
+
+Disabled (e.g. "Resume coming soon"):
+
+- `cursor-not-allowed opacity-60` and `aria-disabled="true"`
+- Muted but still styled — never invisible
+
+### Badges (skills, categories)
+
+Light variant:
+
+- `inline-flex items-center rounded-full px-3 py-1 text-sm
+   border border-black/[0.08] bg-white text-[#0B1115]`
+
+Status (emerald):
+
+- `inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium
+   border border-[#58BC82]/30 bg-[#58BC82]/10 text-[#0B5A2E]`
+
+### Section header pattern
+
+Every section uses the same structure:
+
+1. Eyebrow label (uppercase, `text-[#023C40]` or `text-[#E6AF2E]`, tracked)
+2. `h2` heading (`text-slate-900` on light, white on dark teal)
+3. Optional one-sentence intro paragraph (`text-slate-600`)
+4. Content grid below with consistent `mt-` spacing
+
+`components/SectionHeader.tsx` is the single source of truth for this pattern.
+
+## Layout principles
+
+- Center content with `max-w-6xl mx-auto px-6`
+- Responsive from mobile through desktop
+- Avoid horizontal scroll bugs (`overflow-x-hidden` on `body` if needed)
+- Single column on mobile, grid on `md+`
+
+## Motion and interaction
+
+- **Motion library** is the only animation library in this project. Use it
+  surgically.
+- Subtle transitions on hover/focus are expected (`transition-colors`,
+  `transition-shadow`, `transition-transform`).
+- Hero parallax must use layered transforms driven by `useScroll` —
+  small, slow, premium. No dramatic movements.
+- Entrance animations gated behind `prefers-reduced-motion`.
+- **Never**: scroll-jacking, infinite carousels, auto-playing media,
+  parallax overload, marquee effects.
+- Motion should feel **engineered and precise** — not playful, not cinematic.
+
+## Mouse glow
+
+A page-level mouse glow exists (`components/MouseGlow.tsx`). It must:
+
+- Be **very faint on white sections** — barely perceptible
+- Become **slightly more visible on dark teal sections / cards**
+- Use the teal channel (`rgba(2, 60, 64, 0.x)`), not blue
+- Never interfere with text contrast or accessibility
+- Continue to ignore touch devices
+
+## Future components
+
+Any new component must:
+
+- Use only the mandatory palette tokens
+- Default to light surfaces unless the context is the one dark teal section
+  or a project detail page
+- Match the spacing rhythm and card style above
+- Respect `prefers-reduced-motion`
+- Adopt the same focus-ring pattern used by buttons
+
+## Visual consistency check
+
+Before considering a section "done", verify it matches the rest of the
+page on: spacing, card style, border radius, text colors, accent usage,
+depth/atmosphere, and heading hierarchy. Inconsistency between sections
+is a bug.

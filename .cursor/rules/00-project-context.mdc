@@ -1,0 +1,125 @@
+---
+description: Project context for Yazan Kastali's personal portfolio website
+alwaysApply: true
+---
+
+# Project context
+
+This repository is the personal portfolio website of **Yazan Kastali**, an
+Electrical Engineering student at **RIT Dubai**.
+
+This is a **serious, high-quality engineering portfolio** — not a tutorial
+project or a minimal starter site. The bar is professional implementation,
+premium presentation, and technical credibility.
+
+## Design direction (locked)
+
+The portfolio is now a **mixed light/dark engineering portfolio**:
+
+- The **homepage and project archive** lean **light and Apple-clean** —
+  white / off-white backgrounds, premium typography, generous whitespace.
+- **One intentional dark teal section** per homepage is allowed for
+  contrast (e.g. a focus/CTA strip). It must be deliberate, not the default.
+- **Project detail pages** may stay slightly darker / more technical to
+  preserve a case-study feel, but they use the new palette (deep teal
+  surface, gold/emerald accents) — no more navy/cyan-heavy look.
+
+Visually the site should feel like:
+
+- **Apple product pages** — restraint, hierarchy, calm spacing
+- A **modern engineering portfolio** (aerospace / electronics influence)
+- **Subtle technical motion** — never flashy, never cinematic
+- **Premium typography** with engineered precision
+- **Interactive but restrained** — polish, not noise
+
+The site must **not** feel like:
+
+- Cyberpunk
+- A dark hacker dashboard
+- A startup SaaS template
+- A neon UI
+- A cinematic sci-fi movie site
+- A gaming website
+
+## Mandatory color palette
+
+Primary colors:
+
+- White: `#FFFFFF`
+- Dark Teal: `#023C40`   ← main identity color
+- Sunflower Gold: `#E6AF2E`   ← restrained accent only
+- Emerald: `#58BC82`   ← status / prototype / completed indicators only
+
+Supporting neutrals:
+
+- Near-black text: `#0B1115` (or `#111827` for slightly softer)
+- Secondary text: `#4B5563`
+- Light background: `#F7F9F8`
+- Soft background: `#F3F7F6`
+- Soft borders: low-opacity teal or gray (e.g. `rgba(2,60,64,0.10)`,
+  `border-black/[0.06]`, `border-black/[0.08]`)
+
+Rules:
+
+- **Do not introduce random colors** (no random blues, purples, neon
+  cyan, pink, rainbow gradients).
+- The old navy / sky-cyan look is **deprecated** — do not bring it back.
+- Use `#023C40` as the dominant identity color (text emphasis, buttons,
+  borders, dark sections, accent strokes).
+- Use `#E6AF2E` **sparingly** as a true accent (eyebrow labels, key
+  highlights). Never as a primary background.
+- Use `#58BC82` only for status / completion indicators (small dots,
+  "Completed prototype" pill, "live" markers). Never as page colour.
+
+## Goal of the website
+
+The site should serve as:
+
+- A personal portfolio
+- An engineering project showcase
+- A professional online presence
+- A place to display projects, achievements, skills, certificates,
+  internships, resume / CV, and contact information
+
+The finished site should feel **clean, premium, engineering-focused, and
+technically credible** — suitable for internship and job applications at a
+high standard.
+
+## Intended audience
+
+- Internship and engineering job applications
+- University projects and submissions
+- General professional use (recruiters, professors, collaborators)
+
+## Tone
+
+- Professional, confident, realistic
+- Engineering / technology focused
+- Never exaggerated, never fake
+- No invented experience, no fake links, no placeholder lorem-ipsum filler
+
+## Working with the owner
+
+Yazan is actively learning, but **do not limit design or architecture because
+of that**. Treat this as a real production-quality portfolio.
+
+Always:
+
+- Explain major changes clearly **before** making them
+- Use professional patterns and scalable structure when they improve the site
+- Wait for approval before running terminal commands
+- Explain what any suggested command does and why it is needed
+
+## Rule priority (read this carefully)
+
+When rules conflict, resolve them in this exact order:
+
+1. **Project-specific rules** in this folder (highest priority)
+2. **Design-system rules** in this folder (UI/UX, frontend quality, perf/a11y)
+3. **General coding suggestions** from extracted design-system ideas
+   (UI-UX-Pro-Max, Frontend-Design plugin concepts) — these only **support**
+   the project direction, they never override it
+4. Generic / unrelated advice (lowest priority)
+
+The portfolio's own visual identity, professional quality bar, and
+performance/accessibility requirements always win over external design ideas.

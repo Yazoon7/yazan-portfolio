@@ -1,0 +1,89 @@
+---
+description: Performance and accessibility baseline
+alwaysApply: true
+---
+
+# Performance baseline
+
+- Keep every page **fast on a mid-range phone over 4G**
+- Do not import large libraries to do small things
+- Default to **Server Components** in the App Router
+- Add `'use client'` only where interaction, animation, or browser APIs
+  genuinely require it
+- Keep CSS lean — Tailwind v4 primary; no extra CSS frameworks unless justified
+- Defer non-critical work; do not block initial render of hero / content
+- Lazy-load heavy client modules and images below the fold
+
+## Dependencies and performance
+
+- Avoid unnecessary packages — each dependency must justify its bundle cost
+- **Motion is the only animation library** in this project (already
+  installed). Use it surgically — never page-wide. Do not add other
+  animation libraries (GSAP, Lenis, Framer extras, etc.) without approval.
+- Do not add icon libraries (lucide-react, react-icons, heroicons, etc.).
+  Inline SVG and CSS-only solutions are preferred.
+- Do not add UI primitive libraries (shadcn/ui, radix, headless ui).
+- Prefer CSS-native solutions (smooth scroll, transitions) before JS libraries
+
+## Asset hygiene
+
+- Geist Sans + Geist Mono are the font stack — no unused font imports
+- Serve images through `next/image`; prefer WebP / AVIF
+- Do not inline large SVGs as React components when a static file works
+- Do not use external stock images — all visuals must be either real
+  project assets or intentional engineering-style SVG/CSS systems built
+  in-house
+
+## Accessibility baseline (must-haves)
+
+- **Color contrast**: text must hit at least **WCAG AA** (4.5:1 for normal
+  text, 3:1 for large text) on both **light** and **dark teal** surfaces.
+  - On white / off-white: use `text-slate-900` for body, `text-slate-700`
+    for secondary, never lighter than `text-slate-500` for body copy.
+  - On dark teal (`#023C40`): use `#FFFFFF` for primary, `rgba(255,255,255,0.78)`
+    for secondary. Avoid yellow/gold for body text (decorative use only).
+- **Focus states**: every link, button, and interactive card must show a
+  visible focus ring. Use the project's standard:
+  - On light surfaces:
+    `focus-visible:outline-none focus-visible:ring-2
+     focus-visible:ring-[#023C40] focus-visible:ring-offset-2
+     focus-visible:ring-offset-white`
+  - On dark teal surfaces:
+    `focus-visible:outline-none focus-visible:ring-2
+     focus-visible:ring-[#E6AF2E] focus-visible:ring-offset-2
+     focus-visible:ring-offset-[#023C40]`
+- **Keyboard**: full tab order through nav → hero CTAs → sections →
+  contact. Nothing trapped, nothing skipped.
+- **Hover-only state is a bug.** Whatever hover reveals must also be
+  reachable via focus.
+- **Alt text**: every `<img>` and `<Image>` has a meaningful `alt`, or
+  `alt=""` if purely decorative.
+- **Labels**: buttons and links say what they do ("View projects", not
+  "Click here").
+- **Document language**: `<html lang="en">` (set in `layout.tsx`).
+- **Heading order**: never skip levels (h1 → h2 → h3, not h1 → h4).
+
+## Reduced motion
+
+- Gate animations behind `useReducedMotion()` from Motion or
+  `@media (prefers-reduced-motion: no-preference)` / Tailwind's
+  `motion-safe:` / `motion-reduce:` prefixes
+- Provide a static fallback for every animated state
+- Hero parallax must collapse to a static composition when reduced motion is on
+- Never make core content unreadable or unreachable when motion is disabled
+
+## Typography for readability
+
+- Body copy: at least `text-base` (16 px) on mobile
+- Long lines: cap with `max-w-prose` or `max-w-2xl` for paragraphs
+- Line height: `leading-relaxed` for body, `leading-tight` for large headings
+
+## What to avoid
+
+- Auto-playing video or audio
+- Marquees, infinite carousels, blink/marquee effects
+- Toast spam, modal-on-load, exit-intent popups
+- Excessive animation on scroll that hurts performance or readability
+- Client-side rendering of static content that could be a Server Component
+- Cinematic / sci-fi visual effects that aren't justified by content
+- The deprecated navy + sky-cyan color set
